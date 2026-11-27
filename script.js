@@ -236,7 +236,7 @@ function renderDash(){
   $('d-stats').innerHTML=[['💰','إجمالي الإيرادات',rev+' ج'],['📦','عدد الطلبات',orders.length],['🆕','طلبات جديدة',orders.filter(o=>o.status==='جديد').length],['👟','المنتجات',allProducts.length],['✉️','الرسائل',msgs.length]].map(x=>`<div class="d-stat"><i>${x[0]}</i><b>${x[2]}</b><span>${x[1]}</span></div>`).join('');
   const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{l:d.toLocaleDateString('ar-EG',{weekday:'short'}),v:live.filter(o=>new Date(o.date).toDateString()===d.toDateString()).reduce((a,o)=>a+o.total,0)}});
   const mx=Math.max(...days.map(d=>d.v),1);
-  $('d-chart').innerHTML=`<svg viewBox="0 0 700 230" style="width:100%"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3b0"/><stop offset="1" stop-color="#8a6d3b"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="20" x2="680" y1="${40+i*45}" y2="${40+i*45}" stroke="#26252a" stroke-dasharray="4"/>`).join('')}${days.map((d,i)=>{const h=d.v/mx*140,x=45+i*92;return `<rect x="${x}" y="${175-h}" width="56" height="${h}" rx="8" fill="url(#gg)"/><text x="${x+28}" y="${167-h}" text-anchor="middle" fill="#d4af6a" font-size="13" font-weight="700">${d.v||''}</text><text x="${x+28}" y="205" text-anchor="middle" fill="#9d978a" font-size="13">${d.l}</text>`}).join('')}</svg>`;
+  $('d-chart').innerHTML=`<svg viewBox="0 0 700 230" style="width:100%"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc-light)"/><stop offset="1" style="stop-color:var(--acc-dark)"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="20" x2="680" y1="${40+i*45}" y2="${40+i*45}" style="stroke:var(--border)" stroke-dasharray="4"/>`).join('')}${days.map((d,i)=>{const h=d.v/mx*140,x=45+i*92;return `<rect x="${x}" y="${175-h}" width="56" height="${h}" rx="8" fill="url(#gg)"/><text x="${x+28}" y="${167-h}" text-anchor="middle" style="fill:var(--accent)" font-size="13" font-weight="700">${d.v||''}</text><text x="${x+28}" y="205" text-anchor="middle" style="fill:var(--off)" font-size="13">${d.l}</text>`}).join('')}</svg>`;
   $('d-recent').innerHTML=orderRows(orders.slice(0,5),false);
   $('d-orders').innerHTML=orderRows(orders,true);
   $('d-products').innerHTML=`<table><tr><th></th><th>المنتج</th><th>القسم</th><th>السعر</th><th></th></tr>`+allProducts.map(p=>`<tr><td style="font-size:1.4rem">${imgOf(p)?`<img class="thumb" src="${esc(imgOf(p))}" alt="">`:esc(p.emoji||'👟')}</td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td><input type="number" value="${p.price}" onchange="setPrice(${p.id},this.value)"> ج</td><td><button class="del" onclick="delProd(${p.id})">🗑</button></td></tr>`).join('')+'</table>';
@@ -255,3 +255,10 @@ function addProd(){
   sv();fillSel();['p-name','p-price','p-old','p-emoji','p-img'].forEach(k=>$(k).value='');renderDash();
 }
 function resetDemo(){orders=orders.filter(o=>!o.demo);sv();renderDash();}
+
+/* ===== THEME TOGGLE: Black+Silver (default) <-> White+Gold ===== */
+function toggleTheme(){
+  const r=document.documentElement,light=r.dataset.theme==='light';
+  if(light)delete r.dataset.theme;else r.dataset.theme='light';
+  try{localStorage.setItem('devo_theme',light?'dark':'light')}catch(e){}
+}

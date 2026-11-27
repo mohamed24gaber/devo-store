@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DEVO | كوتشيات وأحذية فاخرة</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cinzel:wght@500;700;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('devo_theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,6 +29,7 @@
     <li><a href="#" id="nav-admin" onclick="showPage('admin');return false;">🔐 الداشبورد</a></li>
   </ul>
   <div class="nav-actions">
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="تغيير الثيم" aria-label="تغيير الثيم"></button>
     <button class="cart-btn" onclick="showPage('order')">
       🛒 السلة <span class="cart-count" id="cartCount">0</span>
     </button>
