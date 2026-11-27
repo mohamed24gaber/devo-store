@@ -353,3 +353,12 @@ td input{width:90px}.del{background:none;border:none;color:var(--off);font-size:
 .wa-float span{position:absolute;left:70px;background:var(--card);color:var(--white);border:1px solid var(--border);padding:.4rem .8rem;border-radius:50px;font-size:.78rem;font-weight:700;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none}
 .wa-float:hover span{opacity:1;transform:none}
 @media(max-width:768px){.wa-float{width:52px;height:52px;left:1rem;bottom:1rem}.wa-float span{display:none}}
+
+/* ===== FACEBOOK FLOAT ===== */
+.fb-float{position:fixed;left:1.4rem;bottom:5.9rem;width:58px;height:58px;border-radius:50%;background:#1877f2;display:flex;align-items:center;justify-content:center;z-index:9996;box-shadow:0 10px 30px rgba(24,119,242,.45);cursor:none;transition:transform .3s}
+.fb-float:hover{transform:scale(1.1) rotate(6deg)}
+.fb-float::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #1877f2;animation:wa-pulse 2s 1s infinite;pointer-events:none}
+.fb-float svg{width:30px;height:30px}
+.fb-float span{position:absolute;left:70px;background:var(--card);color:var(--white);border:1px solid var(--border);padding:.4rem .8rem;border-radius:50px;font-size:.78rem;font-weight:700;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none}
+.fb-float:hover span{opacity:1;transform:none}
+@media(max-width:768px){.fb-float{width:52px;height:52px;left:1rem;bottom:4.9rem}.fb-float span{display:none}}
