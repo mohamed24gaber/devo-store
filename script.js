@@ -199,7 +199,7 @@ function submitOrder(){
   if(!name||!phone||!cart.length){alert('الرجاء ملء اسمك ورقم هاتفك وإضافة منتج للسلة');return;}
   const ship=shipping==='outside'?50:0;
   orders.unshift({id:Math.max(1000,...orders.map(o=>o.id))+1,date:new Date().toISOString(),name,phone,address:$('o-address').value.trim(),size:$('o-size').value,notes:$('o-notes').value.trim(),items:cart.map(i=>({...i})),total:cart.reduce((a,i)=>a+i.price*i.qty,0)+ship,status:'جديد'});
-  sv();cart=[];updateCartCount();renderCart();
+  sv();sendWA(orders[0]);cart=[];updateCartCount();renderCart();
   const s=$('orderSuccess');s.style.display='block';setTimeout(()=>s.style.display='none',5000);
   ['o-name','o-phone','o-address','o-notes'].forEach(k=>$(k).value='');
 }
@@ -262,3 +262,15 @@ function toggleTheme(){
   if(light)delete r.dataset.theme;else r.dataset.theme='light';
   try{localStorage.setItem('devo_theme',light?'dark':'light')}catch(e){}
 }
+
+/* ===== WHATSAPP ORDERS + FLOAT BUTTON ===== */
+const waNum=()=>{let n=String(CFG.phone).replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='20'+n.slice(1);return n;};
+const waLink=t=>`https://wa.me/${waNum()}?text=${encodeURIComponent(t)}`;
+function sendWA(o){
+  const ship=o.total-o.items.reduce((a,i)=>a+i.price*i.qty,0);
+  const L=[`🛍️ *طلب جديد من DEVO* #${o.id}`,'',`👤 الاسم: ${o.name}`,`📞 الهاتف: ${o.phone}`,`📍 العنوان: ${o.address||'-'}`,`📏 المقاس: ${o.size||'-'}`,'','*الطلب:*',...o.items.map(i=>`• ${i.name} ×${i.qty} = ${i.price*i.qty} ج`),'',`🚚 الشحن: ${ship?ship+' ج':'مجاني'}`,`💰 *الإجمالي: ${o.total} ج*`];
+  if(o.notes)L.push('',`📝 ملاحظات: ${o.notes}`);
+  const url=waLink(L.join('\n'));
+  const w=window.open(url,'_blank');if(!w)location.href=url;
+}
+{const wf=document.getElementById('waFloat');if(wf)wf.href=waLink('أهلاً DEVO 👋 عايز أستفسر عن منتج');}

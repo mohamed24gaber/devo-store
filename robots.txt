@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohamed24gaber.github.io/devo-store/sitemap.xml
