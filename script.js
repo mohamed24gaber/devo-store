@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* ===== DEVO CONFIG & STORAGE ===== */
-const CFG={phone:'01234567890',user:'admin',pass:'devo@2026'};
+const CFG={phone:'01068333271',user:'admin',pass:'devo@2026'};
 const $=id=>document.getElementById(id);
 const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem('devo_'+k));return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('devo_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
