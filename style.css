@@ -344,21 +344,11 @@ td input{width:90px}.del{background:none;border:none;color:var(--off);font-size:
 .theme-btn::after{content:'';position:absolute;inset:8px;border-radius:50%;background:linear-gradient(135deg,var(--acc-light),var(--accent) 55%,var(--acc-dark));border:1px solid rgba(0,0,0,.3)}
 .theme-btn:hover{transform:rotate(180deg) scale(1.1);border-color:var(--accent);box-shadow:0 0 22px rgba(var(--acc-rgb),.4)}
 
-/* ===== WHATSAPP FLOAT ===== */
-.wa-float{position:fixed;left:1.4rem;bottom:1.4rem;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;z-index:9996;box-shadow:0 10px 30px rgba(37,211,102,.45);cursor:none;transition:transform .3s}
-.wa-float:hover{transform:scale(1.1) rotate(-6deg)}
-.wa-float::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:wa-pulse 2s infinite;pointer-events:none}
-@keyframes wa-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-.wa-float svg{width:30px;height:30px}
-.wa-float span{position:absolute;left:70px;background:var(--card);color:var(--white);border:1px solid var(--border);padding:.4rem .8rem;border-radius:50px;font-size:.78rem;font-weight:700;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none}
-.wa-float:hover span{opacity:1;transform:none}
-@media(max-width:768px){.wa-float{width:52px;height:52px;left:1rem;bottom:1rem}.wa-float span{display:none}}
-
-/* ===== FACEBOOK FLOAT ===== */
-.fb-float{position:fixed;left:1.4rem;bottom:5.9rem;width:58px;height:58px;border-radius:50%;background:#1877f2;display:flex;align-items:center;justify-content:center;z-index:9996;box-shadow:0 10px 30px rgba(24,119,242,.45);cursor:none;transition:transform .3s}
-.fb-float:hover{transform:scale(1.1) rotate(6deg)}
-.fb-float::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #1877f2;animation:wa-pulse 2s 1s infinite;pointer-events:none}
-.fb-float svg{width:30px;height:30px}
-.fb-float span{position:absolute;left:70px;background:var(--card);color:var(--white);border:1px solid var(--border);padding:.4rem .8rem;border-radius:50px;font-size:.78rem;font-weight:700;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none}
-.fb-float:hover span{opacity:1;transform:none}
-@media(max-width:768px){.fb-float{width:52px;height:52px;left:1rem;bottom:4.9rem}.fb-float span{display:none}}
+/* ===== FLOATING SOCIAL ICONS (unified design) ===== */
+.float-stack{position:fixed;left:1.1rem;bottom:1.1rem;z-index:9996;display:flex;flex-direction:column;gap:.65rem}
+.fl{position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);border:1.5px solid rgba(var(--acc-rgb),.5);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 3px rgba(var(--acc-rgb),.07);cursor:none;transition:transform .3s,border-color .3s,box-shadow .3s}
+.fl svg{width:22px;height:22px}
+.fl:hover{transform:translateX(4px) scale(1.1);border-color:var(--accent);box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 20px rgba(var(--acc-rgb),.45)}
+.fl span{position:absolute;left:56px;background:var(--card);color:var(--white);border:1px solid var(--border);padding:.35rem .8rem;border-radius:50px;font-size:.75rem;font-weight:700;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none}
+.fl:hover span{opacity:1;transform:none}
+@media(max-width:768px){.float-stack{left:.7rem;bottom:.7rem;gap:.5rem}.fl{width:38px;height:38px}.fl svg{width:19px;height:19px}.fl span{display:none}}
